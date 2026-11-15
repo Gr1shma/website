@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
 
 import tailwindcss from "@tailwindcss/vite";
 
@@ -16,33 +17,33 @@ export default defineConfig({
         prefetchAll: true,
         defaultStrategy: "hover",
     },
-    experimental: {
-        fonts: [
-            {
-                provider: fontProviders.google(),
-                name: "Geist Mono",
-                cssVariable: "--font-geist-mono",
-            },
-        ],
-    },
+    fonts: [
+        {
+            provider: fontProviders.google(),
+            name: "Geist Mono",
+            cssVariable: "--font-geist-mono",
+        },
+    ],
 
     markdown: {
-        rehypePlugins: [
-            rehypeSlug,
-            [
-                rehypeAutolinkHeadings,
-                {
-                    behavior: "wrap",
-                    properties: {
-                        className: ["anchor"],
+        processor: unified({
+            rehypePlugins: [
+                rehypeSlug,
+                [
+                    rehypeAutolinkHeadings,
+                    {
+                        behavior: "wrap",
+                        properties: {
+                            className: ["anchor"],
+                        },
                     },
-                },
+                ],
+                [
+                    rehypeExternalLinks,
+                    { target: "_blank", rel: ["noopener", "noreferrer"] },
+                ],
             ],
-            [
-                rehypeExternalLinks,
-                { target: "_blank", rel: ["noopener", "noreferrer"] },
-            ],
-        ],
+        }),
         syntaxHighlight: "shiki",
         shikiConfig: { theme: "gruvbox-dark-hard" },
     },
