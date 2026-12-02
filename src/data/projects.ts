@@ -1,5 +1,24 @@
 export const projects = [
     {
+        title: "iji",
+        description:
+            "A small package manager for programs that live in git repos. It clones, builds, and installs them with automatic build system detection.",
+        role: "creator and maintainer",
+        period: "2026 Sep - Present",
+        achievements: [
+            "Built a package manager that installs programs straight from git repos.",
+            "Implemented rolling updates by tracking commit hashes and rebuilding only on change.",
+            "Added Cargo, Go, Meson, CMake, and Make support behind one Rust trait.",
+            "Used staged installs so builds never touch the real system directly.",
+        ],
+        technologies: [
+            "rust",
+            "clap",
+            "toml",
+        ],
+        href: "https://github.com/Gr1shma/iji",
+    },
+    {
         title: "voidend",
         description:
             "A local-first, offline REST API simulation and mock data generation tool, enabling schema-driven endpoint configuration without external services.",
